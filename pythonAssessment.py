@@ -56,7 +56,7 @@ def identify_most_common_word(text):
     words = re.findall(r"\b[a-zA-Z']+\b", text.lower())
 
     if not words:
-        return ""
+        return None
 
     word_counts = {}
 
@@ -90,6 +90,9 @@ def calculate_average_word_length(text):
 
 # count paragraphs
 def count_paragraphs(text):
+    if not text.strip():
+        return 1
+
     paragraphs = re.split(r"\n\s*\n", text.strip())
 
     count = 0
@@ -113,6 +116,9 @@ def count_paragraphs(text):
 
 # count sentences
 def count_sentences(text):
+    if not text.strip():
+        return 1
+
     # avoid counting common abbreviations as sentences
     text = re.sub(r"\bInc\.", "Inc", text)
     text = re.sub(r"\bDr\.", "Dr", text)
